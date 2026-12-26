@@ -31,3 +31,16 @@ test('online: giáo viên đăng nhập bằng mật khẩu mới xem được t
     assert.equal((await req('/play')).status, 200); // học sinh vẫn vào chơi bình thường
   } finally { srv.kill(); }
 });
+
+test('online: trang đăng nhập không chặn việc gõ phím (onkeydown không được trả về false)', async () => {
+  const srv = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: String(PORT + 1), TEACHER_PASSWORD: 'x' }, stdio: 'ignore' });
+  try {
+    let html = '';
+    for (let i = 0; i < 30 && !html; i++) {
+      html = await new Promise((ok) => http.get({ host: '127.0.0.1', port: PORT + 1, path: '/teacher', headers: { Host: 'math.example.com' } }, (res) => { let s = ''; res.on('data', (c) => { s += c; }); res.on('end', () => ok(s)); }).on('error', () => ok('')));
+      if (!html) await new Promise((r) => setTimeout(r, 200));
+    }
+    assert.match(html, /onkeydown=e=>\{if\(e\.key==="Enter"\)go\(\)\}/);
+    assert.doesNotMatch(html, /onkeydown=e=>e\.key/);
+  } finally { srv.kill(); }
+});
