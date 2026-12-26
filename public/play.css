@@ -1,4 +1,6 @@
 *{box-sizing:border-box;margin:0}
+/* Cỡ chữ theo chiều cao màn hình: điện thoại nhỏ, thu phóng chữ hệ thống hay thanh địa chỉ che bớt màn hình thì vẫn vừa một trang */
+html{font-size:clamp(10px,min(2.15vh,4.3vw),16px);font-size:clamp(10px,min(2.15dvh,4.3vw),16px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;-webkit-tap-highlight-color:transparent}
 html{background:var(--night) url(assets/arena-phone.svg) center bottom/cover no-repeat fixed}
 body{display:flex;flex-direction:column;max-width:34rem;margin:0 auto;padding:max(.8rem,env(safe-area-inset-top)) .8rem max(.8rem,env(safe-area-inset-bottom));gap:.8rem;min-height:100dvh;height:auto;color:var(--cream);touch-action:manipulation}
