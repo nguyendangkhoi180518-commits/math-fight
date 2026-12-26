@@ -44,3 +44,17 @@ test('online: trang đăng nhập không chặn việc gõ phím (onkeydown khô
     assert.doesNotMatch(html, /onkeydown=e=>e\.key/);
   } finally { srv.kill(); }
 });
+
+test('online: giáo viên tải được toàn bộ bộ câu hỏi, học sinh thì không', async () => {
+  const srv = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT: String(PORT + 2), TEACHER_PASSWORD: 'mk' }, stdio: 'ignore' });
+  const get = (path, headers = {}, method = 'GET', body) => new Promise((ok, bad) => { const r = http.request({ host: '127.0.0.1', port: PORT + 2, path, method, headers: { Host: 'math.example.com', ...headers } }, (res) => { let s = ''; res.on('data', (c) => { s += c; }); res.on('end', () => ok({ status: res.statusCode, headers: res.headers, text: s })); }); r.on('error', bad); if (body) r.write(body); r.end(); });
+  try {
+    for (let i = 0; i < 30; i++) { try { await get('/api/info'); break; } catch { await new Promise((r) => setTimeout(r, 200)); } }
+    assert.equal((await get('/api/sets/export')).status, 403);
+    const login = await get('/api/login', {}, 'POST', '{"password":"mk"}');
+    const cookie = login.headers['set-cookie'][0].split(';')[0];
+    const ex = await get('/api/sets/export', { Cookie: cookie });
+    assert.equal(ex.status, 200); assert.match(ex.headers['content-disposition'], /attachment/);
+    assert.ok(Array.isArray(JSON.parse(ex.text)));
+  } finally { srv.kill(); }
+});

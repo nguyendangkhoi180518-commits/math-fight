@@ -314,6 +314,7 @@ async function api(req, res, url) {
   if (route === 'sets') return send(res, 200, readSets().map((s) => ({ id: s.id, name: s.name, count: s.questions.length, seconds: s.seconds })));
   // Từ đây có đáp án: học sinh không được xem.
   if ((route === 'set' || /^(sets|stats)(\/|$)/.test(route)) && !isTeacherPc(req)) return send(res, 403, { error: TEACHER_ONLY });
+  if (route === 'sets/export') { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="sets.json"', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(readSets(), null, 1)); }
   if (route === 'set') { const s = readSets().find((x) => x.id === url.searchParams.get('id')); return s ? send(res, 200, s) : send(res, 404, { error: 'Không có bộ câu hỏi này.' }); }
   if (route === 'sets/save' || route === 'sets/delete') {
     const b = await body(req); const sets = readSets();
