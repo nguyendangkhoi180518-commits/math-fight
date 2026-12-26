@@ -267,7 +267,7 @@ function isLocalPc(req) {
   return ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && local.test(host) && (!origin || origin === `http://${host}`);
 }
 
-const TEACHER_PW = process.env.TEACHER_PASSWORD || '';
+const TEACHER_PW = (process.env.TEACHER_PASSWORD || '').trim();
 const TOKEN = TEACHER_PW ? crypto.createHmac('sha256', TEACHER_PW).update('math-fight-teacher').digest('hex') : '';
 const sameStr = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const cookieOf = (req, k) => (req.headers.cookie || '').split(/;\s*/).map((c) => c.split('=')).find((c) => c[0] === k)?.[1] || '';
@@ -279,7 +279,7 @@ function isTeacherPc(req) {
   if (origin && new URL(origin).host !== host) return false;
   return sameStr(cookieOf(req, 'mf_t'), TOKEN);
 }
-const LOGIN_PAGE = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Giáo viên đăng nhập</title><body style="font-family:system-ui;max-width:360px;margin:15vh auto;padding:16px"><h2>Dành cho giáo viên</h2><input id=p type=password placeholder="Mật khẩu" autofocus style="width:100%;padding:12px;font-size:18px;box-sizing:border-box"><button id=b style="margin-top:10px;padding:12px 20px;font-size:18px">Vào</button><p id=m style="color:#c00"></p><script>const go=async()=>{const r=await fetch("/api/login",{method:"POST",body:JSON.stringify({password:p.value})});if(r.ok)location.reload();else m.textContent="Sai mật khẩu."};b.onclick=go;p.onkeydown=e=>e.key==="Enter"&&go()</script>';
+const LOGIN_PAGE = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Giáo viên đăng nhập</title><body style="font-family:system-ui;max-width:360px;margin:15vh auto;padding:16px"><h2>Dành cho giáo viên</h2><input id=p type=password placeholder="Mật khẩu" autofocus style="width:100%;padding:12px;font-size:18px;box-sizing:border-box"><button id=b style="margin-top:10px;padding:12px 20px;font-size:18px">Vào</button><p id=m style="color:#c00"></p><script>const go=async()=>{const r=await fetch("/api/login",{method:"POST",body:JSON.stringify({password:p.value})});if(r.ok)location.reload();else{const j=await r.json().catch(()=>({}));m.textContent=j.error||"Không đăng nhập được."}};b.onclick=go;p.onkeydown=e=>e.key==="Enter"&&go()</script>';
 let loginFails = 0, loginReset = 0;
 const TEACHER_ONLY = 'Chỉ mở được trên chính máy chạy trò chơi (máy nối tivi), bằng địa chỉ localhost.';
 
@@ -290,7 +290,7 @@ async function api(req, res, url) {
     if (Date.now() > loginReset) { loginFails = 0; loginReset = Date.now() + 600e3; }
     if (loginFails >= 10) return send(res, 429, { error: 'Thử quá nhiều lần, đợi vài phút.' });
     const b = await body(req);
-    if (typeof b.password !== 'string' || !sameStr(crypto.createHmac('sha256', b.password).update('math-fight-teacher').digest('hex'), TOKEN)) { loginFails++; return send(res, 403, { error: 'Sai mật khẩu.' }); }
+    if (typeof b.password !== 'string' || !sameStr(crypto.createHmac('sha256', b.password.trim()).update('math-fight-teacher').digest('hex'), TOKEN)) { loginFails++; return send(res, 403, { error: 'Sai mật khẩu.' }); }
     res.setHeader('Set-Cookie', `mf_t=${TOKEN}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`);
     return send(res, 200, { ok: true });
   }
