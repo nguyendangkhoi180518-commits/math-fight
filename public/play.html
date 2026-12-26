@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Math Fight – Người chơi</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="fighter.css"><link rel="stylesheet" href="play.css"></head>
+<body>
+<div class="net hidden" id="net">Mất kết nối, đang nối lại…</div>
+<h1 class="logo" aria-label="Math Fight"><span>MATH</span><span>FIGHT</span></h1>
+<form class="card" id="join">
+  <label>Mã phòng (xem trên tivi)<input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <label>Tên của bạn<input id="name" maxlength="14" autocomplete="off" placeholder="Ví dụ: Minh"></label>
+  <div class="pick">Chọn nhân vật<div class="avatars" id="avatars"></div></div>
+  <button class="go" type="submit">Vào phòng</button>
+  <div class="err" id="err"></div>
+</form>
+
+<div class="card hidden" id="wait"><div class="fighter" id="hero"></div><div class="big" id="waitMsg">Đã vào phòng!</div><div class="center">Chờ cô giáo bấm “Bắt đầu đấu”…</div><button type="button" class="leave" id="leave">Đổi tên / nhân vật</button><div class="center by">Math Fight · Tác giả: ManhSimAds</div></div>
+
+<div class="hidden" id="game">
+  <div class="bars"><div class="bar me" id="b0"><span class="n"></span><span class="t"><i></i></span><span class="h"></span></div><div class="bar" id="b1"><span class="n"></span><span class="t"><i></i></span><span class="h"></span></div></div>
+  <div class="time"><i id="time"></i></div>
+  <div class="qbox"><div class="q" id="q">…</div><div class="s" id="s"></div></div>
+  <div class="msg" id="msg"></div>
+  <div class="choices hidden" id="choices"></div>
+  <div class="display" id="display"></div>
+  <div class="pad" id="pad"></div>
+</div>
+<script type="module" src="play.js"></script>
+</body></html>

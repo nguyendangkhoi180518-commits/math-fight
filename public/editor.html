@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Fight – Soạn câu hỏi</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7ecd6;line-height:1.4}
+header{background:var(--night);color:var(--cream);padding:.9rem 1.4rem;display:flex;gap:.4rem 1.4rem;align-items:center;flex-wrap:wrap;border-bottom:6px solid var(--gold)}
+header .logo{--logo:1.7rem;margin:0}header h2{margin:0;font-size:1.35rem;font-weight:800}header span.note{flex:1 1 24rem;opacity:.85}
+header a{color:var(--ink);background:var(--gold);text-decoration:none;font-weight:800;padding:.35rem 1rem;border-radius:.7rem}
+main{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:1.2rem;padding:1.2rem;max-width:74rem;margin:0 auto}
+@media(max-width:48rem){main{grid-template-columns:minmax(0,1fr);padding:.8rem}}
+.side,.card{background:#fffdf7;border:2px solid #e8d6ae;border-radius:1.2rem;padding:1.1rem;align-self:start}
+@media(min-width:48.01rem){.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}}
+.side button.set{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.55rem .8rem;border:2px solid #e8d6ae;border-radius:.8rem;background:#fff;color:var(--ink);font:inherit;font-weight:800;line-height:1.25;cursor:pointer}
+.side button.set:hover{border-color:var(--gold)}.side button.set.on{border-color:var(--ink);background:var(--gold)}.side small{color:var(--muted);font-weight:600}.side button.set.on small{color:var(--ink)}
+button{font:inherit;cursor:pointer}.btn{padding:.5rem 1rem;border:0;border-radius:.8rem;background:var(--b);color:#fff;font-weight:800;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}.btn.alt{background:var(--cream-2);color:var(--ink)}.btn.red{background:#fff;color:var(--coral-d);box-shadow:inset 0 0 0 2px var(--coral-d)}.btn.green{background:var(--d)}
+input[type=text],input[type=number],textarea{font:inherit;color:var(--ink);background:#fff;padding:.45rem .7rem;border:2px solid #dcc899;border-radius:.7rem;width:100%}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);border-color:var(--ink)}
+textarea{resize:vertical}label.f{display:grid;gap:.2rem;font-weight:800;margin-bottom:.7rem}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:.8rem}
+.q{border:2px solid #e8d6ae;border-radius:1rem;padding:.9rem;margin:.9rem 0;background:#fff}
+.q .head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem;font-weight:800}.q .head>span{background:var(--night);color:var(--gold);padding:.1rem .8rem;border-radius:.6rem}
+.numrow{display:none;gap:.6rem;align-items:center;margin:.35rem 0}.numrow input{width:10rem!important;font-size:1.2rem;border-color:var(--d)!important}
+.q.isnum .numrow{display:flex}.q.isnum .opt{display:none}
+.kind{font:inherit;padding:.35rem .5rem;border:2px solid #dcc899;border-radius:.7rem;background:#fff;margin-left:auto}
+.opt{display:grid;grid-template-columns:2.2rem minmax(0,1fr) 5rem;gap:.6rem;align-items:center;margin:.4rem 0}
+.opt b{width:2.2rem;height:2.2rem;border-radius:.6rem;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:400}
+.opt.o0 b{background:var(--a)}.opt.o1 b{background:var(--b)}.opt.o2 b{background:var(--c);color:var(--ink)}.opt.o3 b{background:var(--d)}
+.opt label{display:flex;gap:.35rem;align-items:center;font-weight:800;color:var(--muted);cursor:pointer}.opt input[type=radio]{width:1.2rem;height:1.2rem;accent-color:var(--d)}
+.opt:has(input:checked) label{color:var(--green-d)}.opt:has(input:checked) input[type=text]{border-color:var(--d);background:#eefaf2}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}.msg{font-weight:800;min-height:1.4rem}.msg.err{color:var(--coral-d)}.msg.ok{color:var(--green-d)}
+.up{background:var(--cream);border:2px dashed var(--gold-d);border-radius:1rem;padding:.9rem 1.1rem;margin-bottom:1.1rem}.up .bar{margin:.5rem 0}
+details{margin-top:1rem}summary{font-weight:800;cursor:pointer}pre{background:var(--cream);padding:.7rem;border-radius:.7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><h1 class="logo" aria-label="Math Fight"><span>MATH</span><span>FIGHT</span></h1><h2>Soạn câu hỏi</h2><span class="note">Câu trắc nghiệm có đúng 4 đáp án (A–D) và 1 đáp án đúng, hoặc câu nhập số. Tác giả: ManhSimAds</span><a href="/stats">Câu hay sai</a><a href="/tv">Về màn hình tivi</a></header>
+<main>
+  <div class="side"><button class="btn green" id="new" style="width:100%">+ Bộ câu hỏi mới</button><div id="list" style="margin-top:.6rem"></div>
+    <p><small>Bộ câu hỏi lưu trên máy chạy trò chơi. Chỉ sửa được trên máy này, học sinh không sửa được.</small></p></div>
+  <div class="card" id="editor"><p>Chọn một bộ câu hỏi bên trái, hoặc bấm “Bộ câu hỏi mới”.</p></div>
+</main>
+<script type="module" src="editor.js"></script>
+</body></html>

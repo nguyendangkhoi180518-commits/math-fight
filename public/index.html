@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Fight</title>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="fighter.css">
+<style>
+*{box-sizing:border-box}
+html{background:var(--night) url(assets/arena.svg) center bottom/cover no-repeat fixed}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;padding:2rem 1rem;display:grid;justify-items:center;gap:1.1rem}
+.logo{--logo:clamp(3.6rem,min(15vw,17vh),8.5rem);margin:0 0 1rem}
+nav{display:grid;gap:.9rem;width:min(23rem,86vw)}
+a{display:block;padding:.85rem 1.2rem 1rem;border:4px solid var(--ink);border-radius:1.1rem;background:var(--cream);color:var(--ink);font-weight:800;font-size:1.4rem;line-height:1.2;text-decoration:none;box-shadow:inset 0 -.35rem 0 var(--cream-2),0 .35rem 0 var(--ink)}
+a small{display:block;font-size:1rem;font-weight:600;color:var(--muted)}
+a.main{background:var(--coral);color:#fff;box-shadow:inset 0 -.35rem 0 var(--coral-d),0 .35rem 0 var(--ink)}a.main small{color:#fff}
+a:hover{filter:brightness(1.05)}a:active{transform:translateY(3px)}
+p{margin:.4rem 0 0;color:var(--cream);background:var(--ink);padding:.1rem .9rem;border-radius:.6rem}
+.team{position:fixed;bottom:3vh;width:min(36vw,calc(50vw - 13rem));height:62vh;--h:min(38vh,20vw)}.team.l{left:1vw}.team.r{right:1vw;transform:scaleX(-1)}
+.team .fighter{position:absolute;height:var(--h);aspect-ratio:3/4}.team .fighter:nth-child(1){left:20%;bottom:23vh;--h:min(33vh,17vw)}.team .fighter:nth-child(2){left:62%;bottom:22vh;--h:min(33vh,17vw)}.team .fighter:nth-child(3){left:0;bottom:1vh}.team .fighter:nth-child(4){left:42%;bottom:0}
+@media(max-width:62rem){html{background-image:url(assets/arena-phone.svg)}.team{display:none}}
+</style></head>
+<body><div class="team l" id="l"></div><div class="team r" id="r"></div>
+<main><h1 class="logo stack" aria-label="Math Fight"><span>MATH</span><span>FIGHT</span></h1>
+<nav><a class="main" href="/tv">Mở màn hình tivi<small>Dành cho giáo viên, tạo phòng đấu</small></a>
+<a href="/play">Tôi là người chơi<small>Vào phòng bằng mã trên tivi</small></a>
+<a href="/teacher">Soạn câu hỏi<small>Tự nhập hoặc tải lên từ Excel</small></a></nav>
+<p>Tác giả: ManhSimAds</p></main>
+<script type="module">import { fighterSvg } from './fighter.js';
+const show = (el, ids) => { el.innerHTML = ids.map((i) => `<div class="fighter">${fighterSvg(i)}</div>`).join(''); };
+show(document.getElementById('l'), [5, 4, 1, 0]); show(document.getElementById('r'), [6, 2, 7, 3]);</script>
+</body></html>

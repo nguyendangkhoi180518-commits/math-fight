@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Fight – Màn hình tivi</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="fighter.css"><link rel="stylesheet" href="tv.css"></head>
+<body>
+<div class="stage" id="stage">
+  <div class="hud">
+    <div class="hpwrap l"><div class="mug" id="p0"></div><div class="name"><span id="n0">—</span></div><div class="hp" id="hp0"><div class="lag"></div><div class="fill"></div></div><div class="meta" id="m0"></div></div>
+    <div class="mid"><div class="timer" id="timer">--</div><div class="round" id="round"></div></div>
+    <div class="hpwrap r"><div class="mug" id="p1"></div><div class="name"><span id="n1">—</span></div><div class="hp" id="hp1"><div class="lag"></div><div class="fill"></div></div><div class="meta" id="m1"></div></div>
+  </div>
+  <div class="board hide" id="board"><div class="q" id="q"></div><div class="opts4" id="opts4"></div><div class="sub" id="sub"></div><div class="tbar"><i id="tbar"></i></div></div>
+  <div class="bigcount" id="bigcount"></div>
+  <button class="snd" id="snd" title="Bật/tắt âm thanh (phím M)">🔊</button>
+  <div class="net hidden" id="net">Mất kết nối với máy chủ, đang nối lại…</div>
+  <button class="quit" id="quit" hidden>✕ Dừng trận</button>
+  <div class="arena" id="arena"><div class="fighter p0" id="f0"></div><div class="fighter p1" id="f1"></div></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="panel" id="lobby">
+    <div class="brand"><div class="logo"><span>MATH</span><span>FIGHT</span></div><div class="by">Tác giả: ManhSimAds</div></div>
+    <div class="ticket">
+      <div class="qr"><div id="qr"></div>Quét để vào phòng</div>
+      <div class="byhand"><div class="join"><span>Hoặc vào địa chỉ</span><b id="url">…</b><span>rồi nhập mã phòng</span></div>
+        <div class="code" id="code">····</div><button class="link" id="ipnext" hidden></button></div>
+    </div>
+    <div class="slots"><div class="slot off" id="s0">Chờ người chơi 1…</div><div class="slot off" id="s1">Chờ người chơi 2…</div></div>
+    <button class="go" id="start" disabled>Bắt đầu đấu!</button>
+    <div class="deck">
+      <div class="opts">
+        <label>Số người chơi<select id="bot"><option value="0">2 người (2 điện thoại)</option><option value="1">1 người đấu với MÁY – dễ</option><option value="2">1 người đấu với MÁY – vừa</option><option value="3">1 người đấu với MÁY – khó</option></select></label>
+        <label class="wide">Nội dung<select id="src"><option value="math">Toán tự động</option></select></label>
+        <label class="mathopt">Phép tính<select id="op"><option value="add">Cộng (+)</option><option value="sub">Trừ (−)</option><option value="mul" selected>Nhân (×)</option><option value="div">Chia (÷)</option><option value="mix">Trộn cả 4 phép</option></select></label>
+        <label class="mathopt">Độ khó<select id="level"><option value="1">Dễ</option><option value="2" selected>Vừa</option><option value="3">Khó</option></select></label>
+        <label>Khi chọn sai<select id="wrong"><option value="lock">Chỉ bị khóa vài giây</option><option value="hurt">Mất nửa đòn + khóa</option><option value="foe">Đối thủ phản đòn</option></select></label>
+        <label class="num">Số câu<input type="number" id="total" min="3" max="40" value="10"></label>
+        <label class="num">Giây mỗi câu<input type="number" id="seconds" min="5" max="90" value="15"></label>
+      </div>
+      <div class="hint">Bấm F để toàn màn hình. Ai trả lời đúng trước sẽ ra đòn. <a href="/teacher" target="_blank">Soạn câu hỏi</a><a href="/stats" target="_blank">Câu hay sai</a><button class="link" id="newroom">Phòng mới</button></div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="over">
+    <div class="result">
+      <img class="cup" src="assets/trophy.svg" alt="">
+      <div class="title" id="overTitle">K.O.</div>
+      <div class="winner" id="winner"></div>
+      <div class="hint" id="overScore"></div>
+      <div class="row"><button class="go" id="again">Đấu lại</button><button class="go alt" id="back">Đổi cài đặt / người chơi</button></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="tv.js"></script>
+</body></html>

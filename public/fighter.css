@@ -1,0 +1,67 @@
+/* Võ sĩ: tư thế mặc định (thế thủ) + hoạt ảnh. Dùng chung cho tivi và điện thoại. */
+.fighter{position:relative}
+.fighter svg{width:100%;height:100%;overflow:visible;display:block}
+.fighter .root{transform-origin:120px 300px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.fighter .upper-body{transform-origin:120px 215px}
+.fighter .head{transform-origin:122px 132px;animation:nod 1s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(2px) rotate(1.5deg)}}
+.fighter .flap{transform-origin:84px 100px;animation:flap 1.2s ease-in-out infinite}
+@keyframes flap{50%{transform:rotate(-5deg)}}
+.fighter .legF .thigh{transform-origin:136px 210px;transform:rotate(-26deg)}
+.fighter .legF .shin{transform-origin:136px 248px;transform:rotate(30deg)}
+.fighter .legB .thigh{transform-origin:106px 210px;transform:rotate(24deg)}
+.fighter .legB .shin{transform-origin:106px 248px;transform:rotate(-30deg)}
+.fighter .armF .upper{transform-origin:148px 152px;transform:rotate(-38deg)}
+.fighter .armF .fore{transform-origin:148px 186px;transform:rotate(-105deg)}
+.fighter .armB .upper{transform-origin:94px 152px;transform:rotate(-22deg)}
+.fighter .armB .fore{transform-origin:94px 186px;transform:rotate(-115deg)}
+/* mặt */
+.face .e-h,.face .e-k,.face .e-w,.face .m-h,.face .m-w,.face .m-k{display:none}
+.fighter .face .e-n{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.fighter.hurt .e-n,.fighter.hurt .m-n,.fighter.hurt .brows{display:none}
+.fighter.hurt .e-h,.fighter.hurt .m-h{display:inline}
+.fighter.ko .e-n,.fighter.ko .m-n,.fighter.ko .brows{display:none}
+.fighter.ko .e-k,.fighter.ko .m-k{display:inline}
+.fighter.win .e-n,.fighter.win .m-n,.fighter.win .brows{display:none}
+.fighter.win .e-w,.fighter.win .m-w{display:inline}
+.fighter.atk .m-n,.fighter.attack .m-n,.fighter.kick .m-n{display:none}
+.fighter.attack .m-h,.fighter.kick .m-h{display:inline}
+/* đấm */
+.fighter.attack .armF .upper{animation:p-up .75s}
+.fighter.attack .armF .fore{animation:p-fore .75s}
+.fighter.attack .upper-body{animation:p-lean .75s}
+.fighter.attack .legF .thigh{animation:p-leg .75s}
+@keyframes p-up{0%{transform:rotate(-38deg)}15%{transform:rotate(0deg)}35%,55%{transform:rotate(-92deg)}100%{transform:rotate(-38deg)}}
+@keyframes p-fore{0%{transform:rotate(-105deg)}15%{transform:rotate(-150deg)}35%,55%{transform:rotate(-2deg)}100%{transform:rotate(-105deg)}}
+@keyframes p-lean{0%{transform:rotate(0)}15%{transform:rotate(-8deg)}35%,55%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+@keyframes p-leg{0%{transform:rotate(-26deg)}35%,55%{transform:rotate(-40deg)}100%{transform:rotate(-26deg)}}
+/* đá (siêu đòn) */
+.fighter.kick .legF .thigh{animation:k-thigh .85s}
+.fighter.kick .legF .shin{animation:k-shin .85s}
+.fighter.kick .upper-body{animation:k-lean .85s}
+.fighter.kick .armF .upper{animation:k-arm .85s}
+@keyframes k-thigh{0%{transform:rotate(-26deg)}18%{transform:rotate(28deg)}38%,58%{transform:rotate(-88deg)}100%{transform:rotate(-26deg)}}
+@keyframes k-shin{0%{transform:rotate(30deg)}18%{transform:rotate(80deg)}38%,58%{transform:rotate(0deg)}100%{transform:rotate(30deg)}}
+@keyframes k-lean{0%{transform:rotate(0)}18%{transform:rotate(8deg)}38%,58%{transform:rotate(-16deg)}100%{transform:rotate(0)}}
+@keyframes k-arm{0%{transform:rotate(-38deg)}38%,58%{transform:rotate(30deg)}100%{transform:rotate(-38deg)}}
+/* trúng đòn */
+.fighter.hurt .root{animation:none}
+.fighter.hurt .upper-body{transform:rotate(-18deg);transition:transform .08s}
+.fighter.hurt .head{animation:none;transform:rotate(-16deg) translateX(-4px)}
+.fighter.hurt .armF .upper{transform:rotate(30deg)}.fighter.hurt .armF .fore{transform:rotate(-30deg)}
+.fighter.hurt .armB .upper{transform:rotate(40deg)}.fighter.hurt .armB .fore{transform:rotate(-20deg)}
+.fighter.hurt svg{filter:brightness(1.35) saturate(.75)}
+/* bất tỉnh */
+.fighter.ko .root,.fighter.ko .head,.fighter.ko .flap{animation:none}
+.fighter.ko .upper-body{transform:rotate(-8deg)}
+.fighter.ko .armF .upper,.fighter.ko .armB .upper{transform:rotate(60deg)}
+.fighter.ko .armF .fore,.fighter.ko .armB .fore{transform:rotate(10deg)}
+.fighter.ko .legF .thigh{transform:rotate(-30deg)}.fighter.ko .legB .thigh{transform:rotate(25deg)}
+/* thắng */
+.fighter.win .root{animation:cheer .55s ease-in-out infinite}
+@keyframes cheer{50%{transform:translateY(-26px)}}
+.fighter.win .armF .upper{transform:rotate(-138deg)}.fighter.win .armB .upper{transform:rotate(138deg)}
+.fighter.win .armF .fore,.fighter.win .armB .fore{transform:rotate(0deg)}
+.fighter.win .legF .thigh{transform:rotate(-24deg)}.fighter.win .legB .thigh{transform:rotate(24deg)}

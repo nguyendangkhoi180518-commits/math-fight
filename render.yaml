@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: math-fight
+    runtime: node
+    plan: free
+    buildCommand: "echo no build"
+    startCommand: node server.js
+    healthCheckPath: /api/info
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false

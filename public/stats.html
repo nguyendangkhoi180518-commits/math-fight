@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Fight – Câu hay sai</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f7ecd6;line-height:1.4}
+header{background:var(--night);color:var(--cream);padding:.9rem 1.4rem;display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap;border-bottom:6px solid var(--gold)}
+header .logo{--logo:1.7rem;margin:0}header h2{margin:0 auto 0 .4rem;font-size:1.35rem;font-weight:800}
+header a{color:var(--ink);background:var(--gold);text-decoration:none;font-weight:800;padding:.35rem 1rem;border-radius:.7rem}
+main{max-width:74rem;margin:0 auto;padding:1.2rem}
+.card{background:#fffdf7;border:2px solid #e8d6ae;border-radius:1.2rem;padding:1.2rem;overflow-x:auto}
+.bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:.2rem;font-weight:800;min-width:min(24rem,100%)}select,button{font:inherit;font-weight:800;padding:.5rem .8rem;border-radius:.8rem;border:2px solid #dcc899;background:#fff;color:var(--ink)}
+button{cursor:pointer;margin-left:auto;color:var(--coral-d);border-color:var(--coral-d)}
+#note{font-size:1.1rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.65rem .7rem;border-bottom:2px solid #f1e3c4;vertical-align:top}td:first-child{min-width:18rem;font-weight:800}
+th{white-space:nowrap;background:var(--night);color:var(--cream)}th:first-child{border-radius:.7rem 0 0 .7rem}th:last-child{border-radius:0 .7rem .7rem 0}
+.n{text-align:right;font-variant-numeric:tabular-nums}.bad{font-weight:800;color:var(--coral-d)}small{color:var(--muted)}
+.meter{height:.6rem;margin-top:.35rem;border-radius:.3rem;background:var(--cream-2);overflow:hidden}.meter i{display:block;height:100%;background:var(--coral)}
+</style></head>
+<body>
+<header><h1 class="logo" aria-label="Math Fight"><span>MATH</span><span>FIGHT</span></h1><h2>Câu hay sai</h2><a href="/teacher">Soạn câu hỏi</a><a href="/tv">Về màn hình tivi</a></header>
+<main><div class="card">
+  <div class="bar"><label>Bộ câu hỏi<select id="set"></select></label><button id="reset" type="button">Xóa thống kê bộ này</button></div>
+  <p id="note"></p>
+  <table id="table"><thead><tr><th>Câu hỏi</th><th>Đáp án đúng</th><th class="n">Số lần hỏi</th><th class="n">Trả lời đúng</th><th class="n">Trả lời sai</th><th class="n">Hết giờ</th><th>Hay chọn nhầm</th></tr></thead><tbody id="rows"></tbody></table>
+  <p><small>Mỗi học sinh chỉ tính sai một lần cho mỗi lượt hỏi. Không tính câu trả lời của MÁY và không lưu tên học sinh.</small></p>
+</div></main>
+<script type="module" src="stats.js"></script>
+</body></html>
